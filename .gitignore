@@ -1,0 +1,25 @@
+# Pliki konfiguracyjne z kluczami
+stripe-config.php
+.env
+.env.local
+
+# Pliki tymczasowe
+*.tmp
+*.log
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db
+
+# Pliki edytorów
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Pliki backup
+_pgbackup/
+_pginfo/
+
+# Pliki Pinegrow
+pinegrow.json

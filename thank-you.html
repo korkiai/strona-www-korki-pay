@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl" data-ld-theme="theme-default">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dziękujemy za płatność – Korki AI</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://js.stripe.com/v3" defer></script>
+    <script defer>
+      async function init() {
+        const cfgRes = await fetch('./config.php');
+        const cfg = await cfgRes.json();
+        const stripe = Stripe(cfg.publishableKey, { locale: 'pl' });
+        const params = new URLSearchParams(window.location.search);
+        const clientSecret = params.get('payment_intent_client_secret');
+        const container = document.getElementById('status');
+
+        if (!clientSecret) {
+          container.innerHTML = '<p>Brak informacji o płatności.</p>';
+          return;
+        }
+
+        const { paymentIntent } = await stripe.retrievePaymentIntent(clientSecret);
+        switch (paymentIntent.status) {
+          case 'succeeded':
+            container.innerHTML = '<h2>Płatność zakończona sukcesem 🎉</h2><p>Dziękujemy! Potwierdzenie wysłaliśmy e-mailem.</p>';
+            break;
+          case 'processing':
+            container.innerHTML = '<h2>Płatność w trakcie przetwarzania...</h2><p>Sprawdź za chwilę status.</p>';
+            break;
+          case 'requires_payment_method':
+            container.innerHTML = '<h2>Nieudana płatność</h2><p>Wygląda na to, że płatność nie przeszła. <a href="./index.html">Spróbuj ponownie</a>.</p>';
+            break;
+          default:
+            container.innerHTML = `<h2>Status: ${paymentIntent.status}</h2>`;
+        }
+      }
+      window.addEventListener('DOMContentLoaded', init);
+    </script>
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <div id="status"></div>
+        <p><a href="./index.html" class="btn btn-outline">Wróć do koszyka</a></p>
+      </section>
+    </main>
+  </body>
+  </html>
+
+

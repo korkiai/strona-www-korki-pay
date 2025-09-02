@@ -1,0 +1,10 @@
+# Skopiuj do .htaccess i uzupełnij klucze w cPanel (Apache env)
+# Uwaga: Nie commituj prawdziwych kluczy do repozytorium.
+
+SetEnv STRIPE_PUBLISHABLE_KEY pk_test_xxx
+SetEnv STRIPE_SECRET_KEY sk_test_xxx
+
+# Wymuś UTF-8 i typy
+AddDefaultCharset UTF-8
+
+

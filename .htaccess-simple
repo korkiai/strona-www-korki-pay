@@ -1,0 +1,2 @@
+# Minimalna konfiguracja - użyj jeśli główny .htaccess nie działa
+AddDefaultCharset UTF-8
