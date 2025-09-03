@@ -191,6 +191,15 @@ h1, h2, h3, h4, h5, h6 {
 
 .checkbox { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 16px; font-size: 14px; }
 .checkbox input { margin-top: 3px; }
+.checkbox a { 
+  color: var(--bs-primary-700); 
+  text-decoration: underline; 
+  font-weight: 500;
+}
+.checkbox a:hover { 
+  color: var(--bs-primary-800); 
+  text-decoration: none;
+}
 .guarantee { display: flex; align-items: center; gap: 8px; color: var(--bs-muted); font-size: 13px; margin-top: 12px; }
 
 .made-by {

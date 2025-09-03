@@ -133,7 +133,7 @@
         const { error } = await stripe.confirmPayment({
           elements,
           confirmParams: {
-            return_url: window.location.origin + window.location.pathname.replace('index.html', '') + 'thank-you.html',
+            return_url: window.location.origin + window.location.pathname.replace('index.html', '') + 'thankyoupage.html',
             receipt_email: email,
             payment_method_data: { 
               billing_details: { 
@@ -344,20 +344,23 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="course-price"><span class="price-label">Cena:</span><span class="price-value" id="left-price">149.00 PLN</span>
+                        <div class="course-price">
+                            <span class="price-label">Cena:</span>
+                            <span class="price-value" id="left-price">149.00 PLN</span>
                         </div>
                         <div class="product-media">
-                            <img id="product-img" src="assets/pay-korki.png" alt="Kurs"/>
+                            <img id="product-img" src="assets/zdjiecie%20platnosc%20korki.png" alt="Kurs"/>
                         </div>
                         <p class="muted">37+lekcji +100 promptami i dedykowa platforma społecznościowa</p>
                         <div class="plans-list">
-                            <button id="plan-standard" class="btn plan-btn w-100 d-flex align-items-center justify-content-between">
-                                <span>Standard</span><span>149 zł</span>
+                            <button id="plan-standard" class="btn plan-btn w-100 d-flex align-items-center justify-content-between"><span>Standard</span>
+                                <span>149 zł</span>
                             </button>
-                            <button id="plan-premium" class="btn plan-btn w-100 d-flex align-items-center justify-content-between">
-                                <span>Premium</span><span>299 zł</span>
+                            <button id="plan-premium" class="btn plan-btn w-100 d-flex align-items-center justify-content-between"><span>Premium</span>
+                                <span>299 zł</span>
                             </button>
-                            <button id="plan-vip" class="btn plan-btn w-100 d-flex align-items-center justify-content-between"><span class="">VIP</span>&nbsp;<span>499 zł</span>
+                            <button id="plan-vip" class="btn plan-btn w-100 d-flex align-items-center justify-content-between">
+                                <span class="">VIP</span>&nbsp;<span>499 zł</span>
                             </button>
                         </div>
                         <div class="made-by muted">
@@ -370,21 +373,16 @@
                     <section class="card checkout-card">
                         <h3 class="mb-2">Dane płatności</h3>
                         <div class="summary">
-                            <div>
-                                <span class="muted">Wybrano:</span>
-                                <strong id="selected-plan">Standard</strong>
+                            <div><span class="muted">Wybrano:</span><strong id="selected-plan">Standard</strong>
                             </div>
                         </div>
-                        <label class="field">
-                            <span>Adres email</span>
+                        <label class="field"><span>Adres email</span>
                             <input type="email" id="email" placeholder="twoj@email.pl" required/>
                         </label>
-                        <label class="field">
-                            <span>Imię i nazwisko</span>
+                        <label class="field"><span>Imię i nazwisko</span>
                             <input type="text" id="full-name" placeholder="Jan Kowalski"/>
                         </label>
-                        <label class="field">
-                            <span>Numer NIP <small class="muted">(opcjonalnie - dane firmy zostaną uzupełnione automatycznie)</small></span>
+                        <label class="field"><span>Numer NIP <small class="muted">(opcjonalnie - dane firmy zostaną uzupełnione automatycznie)</small></span>
                             <div class="nip-input-wrapper">
                                 <input type="text" id="nip" placeholder="123-456-32-18"/>
                                 <div id="nip-loader" class="nip-loader hidden">
@@ -395,36 +393,29 @@
                         </label>
                         <!-- Pola firmowe - pokazują się po wpisaniu NIP-u -->
                         <div id="company-fields" class="company-fields hidden">
-                            <label class="field">
-                                <span>Nazwa firmy</span>
+                            <label class="field"><span>Nazwa firmy</span>
                                 <input type="text" id="company-name" placeholder="Nazwa firmy zostanie uzupełniona automatycznie" readonly/>
                             </label>
-                            <label class="field">
-                                <span>Adres firmy</span>
+                            <label class="field"><span>Adres firmy</span>
                                 <textarea id="company-address" placeholder="Adres firmy zostanie uzupełniony automatycznie" readonly rows="2"></textarea>
                             </label>
-                            <label class="field">
-                                <span>Status VAT</span>
+                            <label class="field"><span>Status VAT</span>
                                 <input type="text" id="vat-status" placeholder="Status VAT" readonly/>
                             </label>
                         </div>
                         <div id="pay-section" class="hidden">
-                            <label class="field">
-                                <span>Metoda płatności</span>
+                            <label class="field"><span>Metoda płatności</span>
                             </label>
                             <div id="payment-element"></div>
                         </div>
                         <label class="checkbox">
-                            <input type="checkbox" id="accept"/>
-                            <span>Zgadzam się z regulaminem i polityką prywatności oraz zapisaniem moich danych.</span>
+                            <input type="checkbox" id="accept"/><span>Zgadzam się z <a href="https://korkiai.pl/regulamin.html" target="_blank" rel="noopener noreferrer">regulaminem</a> i <a href="https://korkiai.pl/polityka-prywatnosci.html" target="_blank" rel="noopener noreferrer">polityką prywatności</a> oraz zapisaniem moich danych.</span>
                         </label>
                         <form id="payment-form">
                             <button class="btn btn-primary btn-pay w-100" id="submit">Płacę 149 zł</button>
                             <div id="payment-message" role="alert"></div>
                         </form>
-                        <div class="guarantee">
-                            <i class="fa fa-shield-alt"></i>
-                            <span>Kurs objęty 30 dniowa gwarancja zwrotu 100% środków</span>
+                        <div class="guarantee"><i class="fa fa-shield-alt"></i><span>Kurs objęty 30 dniowa gwarancja zwrotu 100% środków</span>
                         </div>
                     </section>
                 </div>
